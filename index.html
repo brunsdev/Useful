@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Détente Virtuel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',sans-serif;}
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito', sans-serif;
+  background: #000;
+  display: block; /* <-- plus de flex centré global */
+}
+
+.main-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: calc(100vh - 60px); /* laisse de la place pour la nav-bar si sticky */
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+
+.gradient-bg{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background: linear-gradient(-45deg, #89f7fe, #66a6ff, #c3a7ff, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite; 
+  z-index:-1; /* 👉 dégradé derrière */
+}
+
+@keyframes gradient {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+.diaporama{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  z-index:0; /* 👉 images au-dessus du dégradé */
+}
+
+.diaporama img{
+  position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;
+  opacity:0; transition:opacity 2s;
+}
+
+.diaporama img.active{opacity:1;}
+
+.container{
+  position:relative; text-align:center; color:#fff; max-width:400px;
+  padding:20px; background:rgba(0,0,0,0.3); border-radius:20px; z-index:1;
+}
+
+h1{margin-bottom:20px;}
+
+.circle{
+  width:150px; height:150px; border-radius:50%; border:4px solid #fff;
+  margin:20px auto; display:flex; justify-content:center; align-items:center;
+  cursor:pointer; transition: all 2s ease; font-weight:bold; user-select:none;
+}
+
+.circle.expand{transform:scale(1.5);}
+.circle.shrink{transform:scale(0.8);}
+
+.quote{margin-top:20px;font-size:1.1rem;opacity:0;transition:opacity 1s;}
+.quote.show{opacity:1;}
+
+button{margin:10px 5px;padding:10px 20px;border:none;border-radius:10px;background:#fff;color:#333;cursor:pointer;font-weight:bold;transition:0.3s;}
+button:hover{background:#f0f0f0;}
+
+input[type=range]{width:100%;margin-top:10px;}
+
+.diaporama img.active:first-child {
+  animation: fadeInFirst 3s ease forwards;
+}
+
+@keyframes fadeInFirst {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.contact-navbar {
+  width: 100%;
+  background: rgba(0,0,0,0.8);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid #66a6ff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #66a6ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 20px;
+    font-size: 0.9rem;
+  }
+}
+
+
+
+</style>
+
+</head>
+<body>
+
+<div class="gradient-bg"></div>
+
+<div class="diaporama">
+  <img src="https://drive.google.com/uc?export=view&id=18sTy2PkNtQH1noqRgqqAuOIRbWqlddwE" alt="Image Zen" class="active">
+
+  <img src="images/water.jpeg">
+  <img src="images/a_serene_landscape_image_.jpeg">
+  <img src="images/forest.jpeg">
+  <img src="images/view1.jpeg">
+  <img src="images/view2.jpeg">
+  <img src="images/view3.jpeg">
+  <img src="images/a_peaceful_meadow_image_.jpeg">
+  <img src="images/Kiss.png">
+  <img src="images/love.png">
+  <img src="images/a_serene_and_roman_image_.png">
+  <img src="images/a_serene_garden_at_image_ (1).png">
+  <img src="images/view4.jpeg">
+  <img src="images/view5.jpeg">
+  <img src="images/view6.jpeg">
+  <img src="images/view7.jpeg">
+  <img src="images/view8.jpeg">
+  <img src="images/a_beautiful_night_image_.jpeg">
+  <img src="images/a_breathtaking_vie_image_.jpeg">
+  <img src="images/a_dark_and_mysteri_image_.jpeg">
+  <img src="images/a_stunning_night_s_image_.jpeg">
+  <img src="images/a_tranquil_forest_image_.jpeg">
+  <img src="images/a_vibrant_underwat_image_.jpeg">
+  <img src="images/aerial_view_of_a_b_image_.jpeg">
+  <!-- Ajoute plus d'images ici -->
+</div>
+
+<div class="main-content">
+  <h1>🌿 Espace Détente 🌿</h1>
+  <div class="circle" id="breath">Respire</div>
+  <div class="quote" id="quote">Clique sur le cercle pour une citation zen.</div>
+
+  <button id="playBtn">Play ▶️</button>
+  <button id="prevBtn">Prev ⏮️</button>
+  <button id="nextBtn">Next ⏭️</button>
+  <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+
+  <!-- Musique intégrée dans HTML -->
+  <audio id="song1" src="musics/Amis pour toujours.mp3"></audio>
+  <audio id="song2" src="musics/HBD Emma.mp3"></audio>
+  <audio id="song3" src="musics/Heureux mariage (1).mp3"></audio>
+  <audio id="song4" src="musics/Heureux mariage.mp3"></audio>
+  <audio id="song5" src="musics/Maman.mp3"></audio>
+  <audio id="song6" src="musics/Parfois la vie nous met à genoux,.mp3"></audio>
+  <audio id="song7" src="musics/Turn It Around.mp3"></audio>
+  <audio id="song8" src="musics/rire.mp3"></audio>
+  <audio id="song9" src="musics/Notre Histoire (1).mp3"></audio>
+  <audio id="song10" src="musics/Sourire.mp3"></audio>
+  <!-- Ajoute plus de pistes ici -->
+</div>
+
+<script>
+  // ---------- Respiration + Citations ----------
+  const circle = document.getElementById('breath');
+  const quoteEl = document.getElementById('quote');
+
+  const quotes = [
+    "Respire, tout ira bien.",
+    "Chaque instant est précieux.",
+    "Lâche prise et sois ici maintenant.",
+    "Le calme commence en toi.",
+    "Un esprit tranquille attire la paix."
+  ];
+
+  const breathingSteps = [
+    { text: "Inspire doucement...", class: "expand", duration: 4000 },
+    { text: "Garde ton souffle...", class: "", duration: 2000 },
+    { text: "Expire lentement...", class: "shrink", duration: 4000 },
+    { text: "Repose-toi...", class: "", duration: 2000 }
+  ];
+
+  let step = 0;
+  function breathingCycle() {
+    const current = breathingSteps[step];
+
+    // Reset cercle
+    circle.classList.remove("expand", "shrink");
+
+    // Texte respiration
+    quoteEl.textContent = current.text;
+    quoteEl.classList.add("show");
+
+    if (current.class) {
+      circle.classList.add(current.class);
+    }
+
+    // Changer citation aléatoire toutes les 2 respirations
+    if (step === 0) {
+      const random = quotes[Math.floor(Math.random() * quotes.length)];
+      quoteEl.textContent = random;
+    }
+
+    // Étape suivante
+    step = (step + 1) % breathingSteps.length;
+    setTimeout(breathingCycle, current.duration);
+  }
+
+  // Lancer respiration auto
+  breathingCycle();
+
+
+  // ---------- Diaporama ----------
+  const slides = document.querySelectorAll('.diaporama img');
+  let currentSlide = 0;
+
+  function showNextSlide() {
+    slides.forEach(img => img.classList.remove('active'));
+    slides[currentSlide].classList.add('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+  }
+
+  // Première image en fondu
+  setTimeout(() => {
+    slides[0].classList.add('active');
+  }, 500);
+
+  setInterval(showNextSlide, 25000);
+
+
+  // ---------- Playlist ----------
+  const tracks = [
+    document.getElementById('song1'),
+    document.getElementById('song2'),
+    document.getElementById('song3'),
+    document.getElementById('song4'),
+    document.getElementById('song5'),
+    document.getElementById('song6'),
+    document.getElementById('song7'),
+    document.getElementById('song8'),
+    document.getElementById('song9'),
+    document.getElementById('song10')
+    // Ajoute plus de pistes ici
+  ];
+
+  let currentTrack = 0;
+  let fadeInterval;
+
+  function playTrack(index) {
+    if (fadeInterval) clearInterval(fadeInterval);
+    tracks.forEach(t => t.pause());
+
+    let audio = tracks[index];
+    audio.volume = 0;
+    audio.play();
+    fadeIn(audio);
+    currentTrack = index;
+
+    audio.onended = () => {
+      fadeOut(audio, () => {
+        playTrack((currentTrack + 1) % tracks.length);
+      });
+    };
+  }
+
+  function fadeIn(audio) {
+    fadeInterval = setInterval(() => {
+      if (audio.volume < 0.5) {
+        audio.volume = Math.min(audio.volume + 0.01, 0.5);
+      } else clearInterval(fadeInterval);
+    }, 50);
+  }
+
+  function fadeOut(audio, callback) {
+    fadeInterval = setInterval(() => {
+      if (audio.volume > 0) {
+        audio.volume = Math.max(audio.volume - 0.01, 0);
+      } else {
+        clearInterval(fadeInterval);
+        audio.pause();
+        if (callback) callback();
+      }
+    }, 50);
+  }
+
+
+  // ---------- Contrôles ----------
+  const playBtn = document.getElementById('playBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const volumeSlider = document.getElementById('volumeSlider');
+
+  playBtn.addEventListener('click', () => {
+    let audio = tracks[currentTrack];
+    if (audio.paused) {
+      playTrack(currentTrack);
+      playBtn.textContent = "Pause ⏸️";
+    } else {
+      fadeOut(audio);
+      playBtn.textContent = "Play ▶️";
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    fadeOut(tracks[currentTrack], () => {
+      playTrack((currentTrack - 1 + tracks.length) % tracks.length);
+    });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    fadeOut(tracks[currentTrack], () => {
+      playTrack((currentTrack + 1) % tracks.length);
+    });
+  });
+
+  volumeSlider.addEventListener('input', () => {
+    tracks[currentTrack].volume = volumeSlider.value;
+  });
+</script>
+
+
+<!-- ===== Section Contact ===== -->
+<header class="contact-navbar">
+  <nav class="nav-links">
+    <a href="mailto:https://bruno98613@gmail.com">Mail: bruno98613@gmail.com</a>
+    <a href="https://wa.me/237657841019" target="_blank">💬 WhatsApp</a>
+    <a href="https://www.facebook.com/emmanuel.bruno.mbarga" target="_blank">📘 Facebook</a>
+    <a href="https://www.tiktok.com/@veritespercutantes" target="_blank">📷 Tiktok</a>
+  </nav>
+</header>
+
+
+</body>
+</html>
